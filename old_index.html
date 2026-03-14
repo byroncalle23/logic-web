@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogicWeb | Desarrollo Web y Sistemas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body class="bg-gray-50 text-gray-900 font-sans relative">
+
+    <header class="bg-white shadow-sm sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-3xl font-extrabold text-blue-700 tracking-tight">Logic<span
+                            class="text-gray-800">Web</span></span>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="text-gray-600 hover:text-blue-600 font-medium transition">Inicio</a>
+                    <a href="#servicios" class="text-gray-600 hover:text-blue-600 font-medium transition">Servicios</a>
+                    <a href="#portafolio"
+                        class="text-gray-600 hover:text-blue-600 font-medium transition">Portafolio</a>
+                    <a href="#sobre-mi" class="text-gray-600 hover:text-blue-600 font-medium transition">Sobre Mí</a>
+                </nav>
+                <div>
+                    <a href="#contacto"
+                        class="bg-blue-600 text-white px-6 py-2.5 rounded-lg font-semibold hover:bg-blue-700 transition shadow-md">Cotizar
+                        Proyecto</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="inicio" class="bg-white py-24 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
+            <span
+                class="text-blue-600 font-bold tracking-wider uppercase text-sm mb-4 bg-blue-50 px-4 py-1.5 rounded-full">
+                Ingeniería de Software a tu Alcance
+            </span>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 mb-6 leading-tight max-w-4xl">
+                Transformamos tu negocio con <span class="text-blue-600">soluciones digitales</span>
+            </h1>
+            <p class="text-xl text-gray-600 mb-10 max-w-2xl leading-relaxed">
+                Desde páginas web corporativas de alta velocidad hasta sistemas de gestión a medida. Construimos la
+                tecnología exacta que tu empresa necesita para escalar.
+            </p>
+            <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 justify-center w-full">
+                <a href="#portafolio"
+                    class="bg-blue-600 text-white px-8 py-3.5 rounded-lg font-bold text-lg hover:bg-blue-700 transition shadow-lg text-center">
+                    Ver Proyectos Anteriores
+                </a>
+                <a href="#contacto"
+                    class="bg-white text-gray-700 border-2 border-gray-200 px-8 py-3.5 rounded-lg font-bold text-lg hover:border-blue-600 hover:text-blue-600 transition text-center">
+                    Hablemos de tu idea
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                    Soluciones a la medida de tu empresa
+                </h2>
+                <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
+                    Diseñamos y desarrollamos herramientas digitales enfocadas en dar resultados, desde presencia online
+                    hasta control interno.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10" id="contenedor-servicios">
+            </div>
+
+        </div>
+    </section>
+
+    <section id="portafolio" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                    Proyectos Destacados
+                </h2>
+                <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
+                    Casos de éxito reales. Haz clic en cada proyecto para ver detalles, funcionamiento y tecnologías
+                    aplicadas.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12" id="contenedor-proyectos">
+
+                <div onclick="abrirModal('modal-abc')"
+                    class="cursor-pointer group rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl transition duration-300 flex flex-col">
+                    <div class="h-64 bg-gray-200 w-full relative overflow-hidden flex items-center justify-center">
+                        <span class="text-gray-400 font-medium">[Captura Portada ABC Biotechnic]</span>
+                        <div
+                            class="absolute inset-0 bg-blue-600 opacity-0 group-hover:opacity-10 transition duration-300 flex items-center justify-center">
+                        </div>
+                    </div>
+                    <div class="p-8 flex-1 bg-white relative">
+                        <div class="absolute top-8 right-8 text-blue-500 opacity-0 group-hover:opacity-100 transition">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
+                                </path>
+                            </svg>
+                        </div>
+                        <span class="text-sm font-bold text-blue-600 uppercase tracking-wider mb-2 block">Web
+                            Corporativa</span>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">ABC Biotechnic Solutions</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed line-clamp-3">
+                            Plataforma web profesional para la comercialización de ácido hipocloroso a nivel
+                            industrial...
+                        </p>
+                        <div class="text-blue-600 font-semibold text-sm">Ver detalles del proyecto &rarr;</div>
+                    </div>
+                </div>
+
+                <div onclick="abrirModal('modal-nancy')"
+                    class="cursor-pointer group rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl transition duration-300 flex flex-col">
+                    <div class="h-64 bg-gray-200 w-full relative overflow-hidden flex items-center justify-center">
+                        <span class="text-gray-400 font-medium">[Captura Catálogo Despensa Nancy]</span>
+                        <div
+                            class="absolute inset-0 bg-blue-600 opacity-0 group-hover:opacity-10 transition duration-300">
+                        </div>
+                    </div>
+                    <div class="p-8 flex-1 bg-white relative">
+                        <div class="absolute top-8 right-8 text-blue-500 opacity-0 group-hover:opacity-100 transition">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
+                                </path>
+                            </svg>
+                        </div>
+                        <span class="text-sm font-bold text-blue-600 uppercase tracking-wider mb-2 block">Aplicación Web
+                            / PWA</span>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Plataforma Despensa Nancy</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed line-clamp-3">
+                            Aplicación Web Progresiva con catálogo digital, carrito conectado a WhatsApp y un panel
+                            administrativo en la nube para gestionar productos y crédito de clientes.
+                        </p>
+                        <div class="text-blue-600 font-semibold text-sm">Ver detalles del proyecto &rarr;</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre-mi" class="py-20 bg-gray-50 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="w-full lg:w-5/12">
+                    <div
+                        class="aspect-[4/5] sm:aspect-square bg-gray-200 rounded-3xl relative overflow-hidden flex items-center justify-center border-4 border-white shadow-lg">
+                        <span class="text-gray-400 font-medium px-4 text-center">
+                            [Tu foto profesional o logo de LogicWeb irá aquí]
+                        </span>
+                        <div class="absolute -bottom-6 -right-6 w-24 h-24 bg-blue-600/10 rounded-full blur-2xl"></div>
+                        <div class="absolute -top-6 -left-6 w-32 h-32 bg-blue-600/10 rounded-full blur-3xl"></div>
+                    </div>
+                </div>
+                <div class="w-full lg:w-7/12 space-y-6">
+                    <span class="text-blue-600 font-bold tracking-wider uppercase text-sm">Conoce al
+                        Desarrollador</span>
+                    <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                        Hola, soy Byron.
+                    </h2>
+                    <p class="text-lg text-gray-600 leading-relaxed">
+                        Combinando mi formación académica en Ingeniería de Software con experiencia práctica en el mundo
+                        real, mi objetivo es construir tecnología que funcione como el motor de tu negocio.
+                    </p>
+                    <p class="text-lg text-gray-600 leading-relaxed">
+                        Entiendo que detrás de cada página web o base de datos hay objetivos comerciales claros:
+                        automatizar procesos, mejorar la imagen de marca o aumentar ventas. Por eso, aplico principios
+                        sólidos de arquitectura de software para entregarte soluciones que no solo se ven modernas, sino
+                        que son rápidas, seguras y altamente funcionales.
+                    </p>
+                    <div class="pt-6">
+                        <h4 class="text-sm font-bold text-gray-900 uppercase tracking-wider mb-4">Tecnologías y
+                            Herramientas</h4>
+                        <div class="flex flex-wrap gap-3">
+                            <span
+                                class="px-4 py-2 bg-white border border-gray-200 text-gray-700 text-sm font-semibold rounded-lg shadow-sm">HTML5
+                                & CSS3</span>
+                            <span
+                                class="px-4 py-2 bg-white border border-gray-200 text-gray-700 text-sm font-semibold rounded-lg shadow-sm">JavaScript
+                                (ES6+)</span>
+                            <span
+                                class="px-4 py-2 bg-white border border-gray-200 text-gray-700 text-sm font-semibold rounded-lg shadow-sm">Tailwind
+                                CSS</span>
+                            <span
+                                class="px-4 py-2 bg-white border border-gray-200 text-gray-700 text-sm font-semibold rounded-lg shadow-sm">PostgreSQL</span>
+                            <span
+                                class="px-4 py-2 bg-white border border-gray-200 text-gray-700 text-sm font-semibold rounded-lg shadow-sm">Supabase
+                                (BaaS)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                    ¿Listo para empezar tu proyecto?
+                </h2>
+                <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
+                    Cuéntame sobre tu idea. Ya sea una web corporativa o un sistema complejo, veamos cómo puedo ayudarte
+                    a hacerlo realidad.
+                </p>
+            </div>
+
+            <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
+                <div class="p-8 sm:p-12 relative">
+
+                    <div id="mensaje-exito"
+                        class="hidden absolute inset-0 bg-white z-10 flex flex-col items-center justify-center text-center p-8">
+                        <div
+                            class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-4">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">¡Mensaje Enviado!</h3>
+                        <p class="text-gray-600">Gracias por contactarme. Revisaré tu idea y me comunicaré contigo lo
+                            más pronto posible.</p>
+                        <button onclick="document.getElementById('mensaje-exito').classList.add('hidden')"
+                            class="mt-6 text-blue-600 font-bold hover:text-blue-800">Enviar otro mensaje</button>
+                    </div>
+
+                    <form id="form-contacto" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="nombre" class="block text-sm font-medium text-gray-700 mb-1">Nombre o
+                                    Empresa</label>
+                                <input type="text" id="nombre" required
+                                    class="w-full border-gray-300 rounded-lg shadow-sm focus:border-blue-500 focus:ring-blue-500 py-3 px-4 bg-gray-50 border outline-none transition"
+                                    placeholder="¿Cómo te llamas?">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Correo
+                                    Electrónico</label>
+                                <input type="email" id="email" required
+                                    class="w-full border-gray-300 rounded-lg shadow-sm focus:border-blue-500 focus:ring-blue-500 py-3 px-4 bg-gray-50 border outline-none transition"
+                                    placeholder="tu@email.com">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="mensaje" class="block text-sm font-medium text-gray-700 mb-1">Detalles del
+                                Proyecto</label>
+                            <textarea id="mensaje" required rows="4"
+                                class="w-full border-gray-300 rounded-lg shadow-sm focus:border-blue-500 focus:ring-blue-500 py-3 px-4 bg-gray-50 border outline-none transition resize-none"
+                                placeholder="¿Qué necesitas desarrollar?"></textarea>
+                        </div>
+
+                        <div id="error-msg" class="text-red-500 text-sm font-bold text-center hidden"></div>
+
+                        <div>
+                            <button type="submit" id="btn-enviar"
+                                class="w-full flex justify-center py-4 px-4 border border-transparent rounded-lg shadow-sm text-base font-bold text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition">
+                                Enviar Solicitud
+                            </button>
+                        </div>
+                    </form>
+
+                    <div
+                        class="mt-8 pt-8 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between">
+                        <p class="text-sm text-gray-500">¿Prefieres algo más directo? Escríbeme:</p>
+                        <a href="https://wa.me/593986879932" target="_blank"
+                            class="mt-4 sm:mt-0 inline-flex items-center text-blue-600 font-bold hover:text-blue-800 transition">
+                            <svg class="w-6 h-6 mr-2 fill-current" viewBox="0 0 24 24">
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+                            </svg>
+                            Escribir por WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0 text-center md:text-left">
+                <span class="text-2xl font-extrabold text-white tracking-tight">Logic<span
+                        class="text-blue-500">Web</span></span>
+                <p class="text-gray-400 text-sm mt-2">Soluciones digitales. Ingeniería y Desarrollo.</p>
+            </div>
+            <div class="text-gray-500 text-sm font-medium">
+                &copy; 2026 Byron Dev. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <div id="modal-abc"
+        class="fixed inset-0 z-50 hidden bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div
+            class="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl transform scale-95 transition-transform duration-300">
+            <div
+                class="sticky top-0 bg-white px-8 py-5 border-b border-gray-100 flex justify-between items-center z-10">
+                <h3 class="text-2xl font-bold text-gray-900">ABC Biotechnic Solutions</h3>
+                <button onclick="cerrarModal('modal-abc')"
+                    class="text-gray-400 hover:text-red-500 transition focus:outline-none">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-8 space-y-8">
+                <div
+                    class="bg-gray-100 rounded-xl aspect-video flex items-center justify-center relative overflow-hidden">
+                    <span class="text-gray-500 font-medium">[Aquí irá tu Video Explicativo .mp4]</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="md:col-span-2 space-y-4">
+                        <h4 class="text-xl font-bold text-gray-900">Sobre el proyecto</h4>
+                        <p class="text-gray-600 leading-relaxed">
+                            Esta plataforma fue desarrollada desde cero para posicionar productos de ácido hipocloroso
+                            (HOCl) en el sector industrial, avícola y acuícola. El reto principal fue crear una interfaz
+                            que transmitiera extrema higiene, profesionalismo corporativo y que explicara detalles
+                            técnicos de manera clara.
+                        </p>
+                        <h4 class="text-xl font-bold text-gray-900 pt-4">Capturas de Pantalla</h4>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div
+                                class="bg-gray-200 h-32 rounded-lg flex items-center justify-center text-sm text-gray-500">
+                                [Captura 1]</div>
+                            <div
+                                class="bg-gray-200 h-32 rounded-lg flex items-center justify-center text-sm text-gray-500">
+                                [Captura 2]</div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-xl border border-gray-100 h-fit">
+                        <h4 class="font-bold text-gray-900 mb-4">Tecnologías</h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-center text-gray-600"><span
+                                    class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span> HTML5 Semántico</li>
+                            <li class="flex items-center text-gray-600"><span
+                                    class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span> Tailwind CSS</li>
+                            <li class="flex items-center text-gray-600"><span
+                                    class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span> JavaScript Vainilla</li>
+                            <li class="flex items-center text-gray-600"><span
+                                    class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span> Diseño Responsivo</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-nancy"
+        class="fixed inset-0 z-50 hidden bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div
+            class="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl transform scale-95 transition-transform duration-300">
+            <div
+                class="sticky top-0 bg-white px-8 py-5 border-b border-gray-100 flex justify-between items-center z-10">
+                <h3 class="text-2xl font-bold text-gray-900">Plataforma Despensa Nancy</h3>
+                <button onclick="cerrarModal('modal-nancy')"
+                    class="text-gray-400 hover:text-red-500 transition focus:outline-none">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+            <div class="p-8 space-y-8">
+                <div
+                    class="bg-gray-100 rounded-xl aspect-video flex items-center justify-center relative overflow-hidden">
+                    <span class="text-gray-500 font-medium">[Aquí irá el Video del Sistema y el Panel Admin]</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="md:col-span-2 space-y-4">
+                        <h4 class="text-xl font-bold text-gray-900">Sobre la plataforma</h4>
+                        <p class="text-gray-600 leading-relaxed">
+                            Una Aplicación Web Progresiva (PWA) de doble enfoque diseñada para digitalizar por completo
+                            una tienda de barrio.
+                            Por un lado, los clientes acceden a un catálogo inteligente que permite compras fraccionadas
+                            (por peso) y envía los pedidos organizados directamente vía WhatsApp.
+                            Por el lado administrativo, incluye un panel seguro conectado a la nube para gestionar
+                            productos y un "Libro de Fiados" digital que lleva el control exacto del historial de
+                            créditos y abonos de los clientes.
+                        </p>
+                        <h4 class="text-xl font-bold text-gray-900 pt-4">Características Clave</h4>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div
+                                class="bg-gray-200 h-32 rounded-lg flex items-center justify-center text-sm text-gray-500 font-medium text-center p-2">
+                                Panel: Libro de Fiados</div>
+                            <div
+                                class="bg-gray-200 h-32 rounded-lg flex items-center justify-center text-sm text-gray-500 font-medium text-center p-2">
+                                App: Carrito Inteligente</div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-xl border border-gray-100 h-fit">
+                        <h4 class="font-bold text-gray-900 mb-4">Arquitectura</h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-center text-gray-600 text-sm"><span
+                                    class="w-2 h-2 bg-blue-500 rounded-full mr-3 shrink-0"></span> Supabase (BaaS)</li>
+                            <li class="flex items-center text-gray-600 text-sm"><span
+                                    class="w-2 h-2 bg-blue-500 rounded-full mr-3 shrink-0"></span> PWA</li>
+                            <li class="flex items-center text-gray-600 text-sm"><span
+                                    class="w-2 h-2 bg-blue-500 rounded-full mr-3 shrink-0"></span> API WhatsApp</li>
+                            <li class="flex items-center text-gray-600 text-sm"><span
+                                    class="w-2 h-2 bg-blue-500 rounded-full mr-3 shrink-0"></span> LocalStorage</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. LÓGICA DE LOS MODALES
+        // ==========================================
+        function abrirModal(id) {
+            const modal = document.getElementById(id);
+            const content = modal.firstElementChild;
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                content.classList.remove('scale-95');
+                content.classList.add('scale-100');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function cerrarModal(id) {
+            const modal = document.getElementById(id);
+            const content = modal.firstElementChild;
+            modal.classList.add('opacity-0');
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }, 300);
+        }
+
+        // ==========================================
+        // 2. INTEGRACIÓN CON SUPABASE
+        // ==========================================
+        const SUPABASE_URL = 'https://wqgsuhbasetpxgrqacyx.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_T7EhyKiRynzD40KCSo6MnA_AAtgyIkZ';
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- CARGAR SERVICIOS DINÁMICAMENTE ---
+            async function cargarServicios() {
+                try {
+                    const contenedor = document.getElementById('contenedor-servicios');
+                    contenedor.innerHTML = '<div class="col-span-full text-center text-gray-500 animate-pulse">Cargando servicios...</div>';
+
+                    const { data: paquetes, error } = await supabaseClient
+                        .from('paquetes_servicios')
+                        .select('*')
+                        .eq('activo', true)
+                        .order('precio_base', { ascending: true });
+
+                    if (error) throw error;
+                    contenedor.innerHTML = '';
+
+                    paquetes.forEach(paquete => {
+                        let lista = '';
+                        paquete.caracteristicas.forEach(c => {
+                            lista += `<li class="flex items-center"><span class="text-blue-500 mr-2">✓</span> ${c}</li>`;
+                        });
+
+                        contenedor.innerHTML += `
+                            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8 hover:shadow-lg transition duration-300 relative overflow-hidden flex flex-col">
+                                <div class="absolute top-0 right-0 bg-blue-600 text-white font-bold px-4 py-1 rounded-bl-xl text-sm shadow-md">
+                                    Desde $${paquete.precio_base}
+                                </div>
+                                <div class="w-14 h-14 bg-blue-100 rounded-lg flex items-center justify-center mb-6">
+                                    <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="text-2xl font-bold text-gray-900 mb-3">${paquete.nombre}</h3>
+                                <p class="text-gray-600 mb-4 leading-relaxed flex-grow">${paquete.descripcion_corta}</p>
+                                <div class="text-sm font-semibold text-gray-500 mb-4 flex items-center bg-gray-50 w-fit px-3 py-1 rounded-full border border-gray-200">
+                                    ⏱️ Est: ${paquete.tiempo_estimado}
+                                </div>
+                                <ul class="space-y-2 text-gray-600 font-medium border-t border-gray-100 pt-4">${lista}</ul>
+                                <a href="#contacto" class="mt-8 w-full block text-center bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white border border-blue-200 font-bold py-3 rounded-lg transition">Solicitar</a>
+                            </div>
+                        `;
+                    });
+                } catch (err) {
+                    console.error(err);
+                }
+            }
+
+            // --- LÓGICA DEL FORMULARIO ---
+            const form = document.getElementById('form-contacto');
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const btn = document.getElementById('btn-enviar');
+                btn.disabled = true;
+                btn.innerHTML = 'Enviando...';
+
+                const { error } = await supabaseClient.from('mensajes_contacto').insert([{
+                    nombre: document.getElementById('nombre').value,
+                    email: document.getElementById('email').value,
+                    mensaje: document.getElementById('mensaje').value
+                }]);
+
+                if (!error) {
+                    form.reset();
+                    document.getElementById('mensaje-exito').classList.remove('hidden');
+                }
+                btn.disabled = false;
+                btn.innerHTML = 'Enviar Solicitud';
+            });
+
+            cargarServicios();
+        });
+    </script>
+</body>
+
+</html>
