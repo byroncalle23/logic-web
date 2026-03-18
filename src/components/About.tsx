@@ -33,11 +33,11 @@ export default function About() {
             <div className="pt-6">
               <h4 className="text-sm font-bold text-gray-900 uppercase tracking-wider mb-4">Tecnologías y Herramientas</h4>
               <div className="flex flex-wrap gap-3">
-                <span className="px-4 py-2 bg-white border border-gray-200 text-gray-700 text-sm font-semibold rounded-lg shadow-sm">HTML5 & CSS3</span>
-                <span className="px-4 py-2 bg-white border border-gray-200 text-gray-700 text-sm font-semibold rounded-lg shadow-sm">JavaScript (ES6+)</span>
+                <span className="px-4 py-2 bg-white border border-gray-200 text-gray-700 text-sm font-semibold rounded-lg shadow-sm">Next.js & React</span>
+                <span className="px-4 py-2 bg-white border border-gray-200 text-gray-700 text-sm font-semibold rounded-lg shadow-sm">TypeScript</span>
                 <span className="px-4 py-2 bg-white border border-gray-200 text-gray-700 text-sm font-semibold rounded-lg shadow-sm">Tailwind CSS</span>
-                <span className="px-4 py-2 bg-white border border-gray-200 text-gray-700 text-sm font-semibold rounded-lg shadow-sm">PostgreSQL</span>
                 <span className="px-4 py-2 bg-white border border-gray-200 text-gray-700 text-sm font-semibold rounded-lg shadow-sm">Supabase (BaaS)</span>
+                <span className="px-4 py-2 bg-white border border-gray-200 text-gray-700 text-sm font-semibold rounded-lg shadow-sm">PostgreSQL</span>
               </div>
             </div>
           </div>
